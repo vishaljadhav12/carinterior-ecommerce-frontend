@@ -74,7 +74,7 @@ const LoginPage = () => {
                             <input
                                 type="password_hash"
                                 className="form-control"
-                                placeholder="password_hash"
+                                placeholder="password"
                                 value={password_hash}
                                 onChange={(e) => setPassword_Hash(e.target.value)}
                                 required
