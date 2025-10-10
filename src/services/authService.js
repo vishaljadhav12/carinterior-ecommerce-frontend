@@ -1,9 +1,10 @@
 // This service is responsible for all authentication-related API calls.
 // By centralizing these functions, we keep our components focused on the UI.
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 // This line defines the base URL for the backend API endpoints.
 // It's a constant variable that makes the code easier to maintain, as you only have to change the URL in one place.
-const API_URL = `${API_BASE_URL}`;
+const API_URL = `${API_BASE_URL}/users`;
 // This is an asynchronous function that handles user registration.
 // It takes `email` and `password` as input.
 /**
@@ -31,10 +32,10 @@ const register = async (email, password_hash) => {
             body: JSON.stringify({ email, password_hash }),
         });
 
-        //response={"email":"vishal332@gmail.com"}
+        //response={"email":"vishaljadhav3326@gmail.com"}
 
         // `response.json()` parses the JSON response body from the server. It's an asynchronous operation.
-        const data = await response.json(); // data={email:"dafalesiddhi@gmail.com"}
+        const data = await response.json(); // data={email:"vishaljadhav326@gmail.com"}
         // `response.ok` is a boolean property that is `true` if the HTTP status code is in the 200-299 range.
         // If it's not `ok`, it means the request failed (e.g., 400 Bad Request, 409 Conflict, 500 Internal Server Error).
         if (!response.ok) {
@@ -122,7 +123,6 @@ const logout = () => {
   localStorage.removeItem("user");
   localStorage.removeItem("accessToken");
 };
-
 
 const authService = {
     register,
